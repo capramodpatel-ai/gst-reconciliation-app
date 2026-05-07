@@ -1,0 +1,120 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 4: Swiss & High-Contrast",
+  "design_philosophy": "Precision, Density, and Clarity. The interface acts as a functional command center for CA firms. 95% of the UI is strictly monochrome, where color is used purely as a functional indicator (Match = Green, Mismatch = Orange, Missing = Red). Data density is prioritized via the 'Control Room' grid.",
+  "typography": {
+    "heading_font": "Manrope",
+    "body_font": "IBM Plex Sans",
+    "scale": {
+      "h1": "text-3xl sm:text-4xl tracking-tight font-bold",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-semibold",
+      "h4": "text-lg font-semibold",
+      "body": "text-sm",
+      "small": "text-xs",
+      "overline": "text-xs uppercase tracking-[0.2em] font-medium"
+    },
+    "rules": "Numerical data must be tabular lining figures (font-variant-numeric: tabular-nums). Never use generic sans for headings."
+  },
+  "colors": {
+    "background": {
+      "primary": "#FFFFFF",
+      "secondary": "#F8F9FA",
+      "tertiary": "#F1F3F5"
+    },
+    "text": {
+      "primary": "#0A0A0A",
+      "secondary": "#495057",
+      "muted": "#868E96",
+      "inverse": "#FFFFFF"
+    },
+    "border": {
+      "default": "#E9ECEF",
+      "focus": "#228BE6"
+    },
+    "accents": {
+      "primary": "#1C7ED6",
+      "success": "#2B8A3E",
+      "warning": "#E67700",
+      "danger": "#C92A2A"
+    },
+    "rules": "Tinted grey rule applied. Accents are purely functional. No full-screen gradients. Focus states must have high contrast."
+  },
+  "layout_and_spacing": {
+    "grid_system": "MODE B: The 'Control Room' Grid. Dense, gap-4 to gap-6. Responsive columns adapting 1 to 4 columns based on widget priority.",
+    "spacing_scale": "p-4, p-6, p-8. Dashboard cards have p-6 minimum.",
+    "alignment": "Left-align text, Right-align numerical columns in tables. F-Pattern hierarchy."
+  },
+  "components": {
+    "cards": {
+      "style": "Flat background, 1px subtle border, no shadow. Sharp corners (rounded-sm or rounded-none).",
+      "hover": "Slight lift, subtle shadow, border darkens."
+    },
+    "buttons": {
+      "primary": "Solid functional color, crisp edges, text-white.",
+      "secondary": "Outline with 1px border, hover background shift.",
+      "radius": "rounded-sm"
+    },
+    "tables": {
+      "style": "Dense, F-pattern scanning. Zebra striping (bg-gray-50/50 on alternate rows). Sticky headers. Hover states on rows. Right-aligned numerical data.",
+      "status_indicators": "Dot indicators or subtle background tints for Match/Mismatch status. NOT overwhelming full-row colors."
+    },
+    "navigation": {
+      "type": "Collapsible left sidebar for F-pattern hierarchy.",
+      "header": "Minimal top bar, solid background, 1px bottom border. Contains active client selector."
+    }
+  },
+  "pages": [
+    {
+      "name": "Home/Dashboard",
+      "layout": "Control Room Grid (grid-cols-4). Top row: KPI cards (Total ITC PR, Total ITC 2B, Eligible, Blocked). Middle: Monthly summary chart (Shadcn chart/Recharts). Bottom: Recent reconciliation status feed."
+    },
+    {
+      "name": "Clients Page",
+      "layout": "Bento Grid or List view. Dense cards with Client Name, GSTIN, Last Reconciled Date, and Quick Action to select/upload."
+    },
+    {
+      "name": "Upload Page",
+      "layout": "Centered constrained layout. Two distinct drop zones for Purchase Register and GSTR-2B. Progress bars and validation success/error states."
+    },
+    {
+      "name": "Reconciliation Results Page",
+      "layout": "Full-width data table. Sticky filters (Vendor, Month, Status) at top. Columns: Invoice, Date, Vendor, PR Tax, 2B Tax, Status, Mismatch Reason. Export to Excel button prominent."
+    },
+    {
+      "name": "ITC Summary Page",
+      "layout": "Grid split: Left side monthly breakdown chart (Bar chart comparing PR vs 2B). Right/Bottom side dense monthly table (Month | PR ITC | 2B ITC | Difference)."
+    },
+    {
+      "name": "Vendor Report Page",
+      "layout": "Table-heavy view aggregating mismatches by vendor to highlight problematic suppliers. Collapsible rows showing invoice-level details."
+    }
+  ],
+  "motion": {
+    "interactions": "Micro-interactions for feedback. Hover states on table rows, focus rings on inputs. No heavy animations to maintain speed and data clarity.",
+    "transitions": "transition-colors duration-150 ease-in-out for buttons/links."
+  },
+  "assets": {
+    "icons": "Phosphor Icons (@phosphor-icons/react) - weight='regular' for clear, crisp lines suited for dense dashboards.",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1776874713251-7fca7d6f5a9b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMHN1YnRsZSUyMGdlb21ldHJpYyUyMGJhY2tncm91bmQlMjBjbGVhbiUyMHdoaXRlfGVufDB8fHx8MTc3ODAxODc3MHww&ixlib=rb-4.1.0&q=85",
+        "category": "empty_state_background",
+        "description": "Abstract white soft curve background for the empty upload state or login screen."
+      }
+    ]
+  },
+  "accessibility": {
+    "contrast": "Ensure 4.5:1 ratio for text. Data tables must be readable.",
+    "testing_attributes": "All interactive elements must have data-testid (e.g., data-testid='upload-pr-button')."
+  },
+  "instructions_to_main_agent": [
+    "Install and use @phosphor-icons/react for all icons.",
+    "Ensure the layout uses a collapsible left sidebar and a minimal top bar for the client selector.",
+    "Do not use heavy card shadows; use 1px borders (border-border) and flat backgrounds.",
+    "Tables must implement right-aligned numerical columns, left-aligned text, and zebra striping.",
+    "Numerical data (amounts, GST numbers) MUST use tabular-nums utility.",
+    "Implement clear color-coding for status: Match (Green), Mismatch (Orange), Not in 2B (Red).",
+    "Use Shadcn components heavily customized to be flat, precise, and less rounded (rounded-sm max)."
+  ]
+}

@@ -1,0 +1,83 @@
+/* Global styles for ITC Reconciliation System */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #F8F9FA;
+  color: #0A0A0A;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Status badge colors */
+.badge-matched {
+  background-color: #D4EDDA;
+  color: #155724;
+  border: 1px solid #C3E6CB;
+}
+
+.badge-mismatch {
+  background-color: #FFF3CD;
+  color: #856404;
+  border: 1px solid #FFEEBA;
+}
+
+.badge-not-in-2b {
+  background-color: #F8D7DA;
+  color: #721C24;
+  border: 1px solid #F5C6CB;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F1F3F5; }
+::-webkit-scrollbar-thumb { background: #CED4DA; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #ADB5BD; }
+
+/* Table zebra striping */
+.data-table tbody tr:nth-child(even) {
+  background-color: #F8F9FA;
+}
+
+.data-table tbody tr:hover {
+  background-color: #EDF2FF !important;
+}
+
+/* Drop zone */
+.drop-zone {
+  border: 2px dashed #CED4DA;
+  transition: all 0.2s ease;
+}
+.drop-zone.drag-over {
+  border-color: #1C7ED6;
+  background-color: #E7F5FF;
+}
+.drop-zone:hover {
+  border-color: #ADB5BD;
+}
+
+/* Sidebar active link */
+.nav-link {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.nav-link:hover {
+  background-color: #F1F3F5;
+}
+.nav-link.active {
+  background-color: #E7F5FF;
+  color: #1C7ED6;
+  font-weight: 600;
+}
